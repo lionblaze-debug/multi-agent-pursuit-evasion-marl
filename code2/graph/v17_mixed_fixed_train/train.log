@@ -1,0 +1,38 @@
+2026-10-23 15:27:19.970338: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-10-23 15:27:38.004370: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+C:\Users\18041\.conda\envs\DQNFlappyBird\Lib\site-packages\stable_baselines3\common\utils.py:168: UserWarning: get_schedule_fn() is deprecated, please use FloatSchedule() instead
+  warnings.warn("get_schedule_fn() is deprecated, please use FloatSchedule() instead")
+C:\Users\18041\.conda\envs\DQNFlappyBird\Lib\site-packages\stable_baselines3\common\utils.py:214: UserWarning: constant_fn() is deprecated, please use ConstantSchedule() instead
+  warnings.warn("constant_fn() is deprecated, please use ConstantSchedule() instead")
+🚀 逃逸模型训练启动 (Sims: 8) [escape_fixed_rule_repair_v17_mixed_guarded_smoke]
+   从 rule_pool_v2_best 加载，起始阶段 9.0
+   阶段序列: [7, 8, 9]
+   红球策略池: MAPPO=0.3, 规则=0.1, 随机=0.0, 固定=0.6, 分层=True
+   规则追击速度=0.72x, 固定追击速度=0.92x
+   固定追击教师 DAgger: enabled=True, epochs=2, lr=5e-05, weight=0.5, interval=1, min_samples=2048
+   教师独立预热: steps=0, source=mixed, dagger_rounds=0, success_episodes=64, epochs=120, min_epochs=30, lr=0.00025, target=(0.015, 0.008, 0.004), action_weight=1.0, norm_weight=5.0
+   观测维度: 104
+   墙角专项训练: prob=0.2, wall_clear=(0.3, 0.6), red_dist=(1.0, 1.6), spread=60.0°±5.0°, obs_reduction=3, z_jitter=0.15
+   场景模式: train=mixed, eval=mixed
+   混合起点: pressure=0.55, post_hit=0.20, corner=0.20
+   晋级判定: 用 non_corner_sr（不污染）
+   EVAL_EPISODES: 96
+   连续达标要求: 3 次
+
+🔍 检测加载文件可用性 (优先 LOAD_TAG=rule_pool_v2_best)...
+   模型路径: D:\AI_Project\Pendulum-v1\muti-chase\code2\model\escape_escape_fixed_rule_repair_v16_student_guarded_smoke_last.zip
+   ✅ 找到 rule_pool_v2_best: 2026-10-23 15:10:07.144028
+✅ 追击模型加载成功: D:\AI_Project\Pendulum-v1\muti-chase\code\model\mappo_stage35_generalist_v2_stage_35_best
+
+📦 从 rule_pool_v2_best 继续训练
+🚀 起始阶段: 9.0
+   [FIXED] 固定追击: 存活率=8.3% (n=96)
+
+🧪 T=14727744 | Stage=9.0 | 存活率=8.3% (阈值50%) | 平均步数=218 | Score=226.0 | 最近距离=0.70m | 平均被撞=2.9次 | Ent=0.0400 | Time=1321.7s
+   📊 墙角场景: 成功率=6.2% (n=16)
+   📊 正常场景: 成功率=8.8% (n=80)
+   R[surv=43.2 radial=-0.9 emerg=7.4 safe=13.9 sr=-0.4 wall=-13.5 block=22.1 encirc=-0.9 lat=5.7 margin=5.3 near=0.0 evade=-5.7 clear=0.3 hit=-96.9 recover=1.2 term=-212.5]
+   [BEST GATE] eligible=False | robust_min=45% | fixed=8.3%<65%
+[TEACHER:dagger] n=65536 | DirMSE 0.5398 -> 0.6080 | ActionMSE=1.185 | NormMSE 1042.199 -> 96.193 | epochs=2/2 | updates=468
+[TEACHER:dagger] n=65536 | DirMSE 0.7087 -> 0.4942 | ActionMSE=0.618 | NormMSE 85.286 -> 2.634 | epochs=2/2 | updates=724
+✅ 训练结束

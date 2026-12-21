@@ -1,0 +1,7 @@
+test_mode,episode,pursuer_win,escaper_win,unresolved,steps,hits,blue_hp,min_dist,alive_reds,corner_episode
+matchup,1,True,False,False,325,3,-2.0,0.7017727021432412,3,False
+matchup,2,False,True,False,800,0,100.0,0.7736409755163778,3,False
+pursuer-vs-fixed-escaper,1,True,False,False,526,3,-2.0,0.7007908005278423,3,False
+pursuer-vs-fixed-escaper,2,False,True,False,800,0,100.0,0.7580506365728941,3,False
+escaper-vs-fixed-pursuer,1,True,False,False,567,3,-2.0,0.7003800830850211,3,False
+escaper-vs-fixed-pursuer,2,True,False,False,107,3,-2.0,0.7011451883729815,3,True

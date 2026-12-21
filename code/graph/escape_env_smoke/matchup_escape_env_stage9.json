@@ -1,0 +1,48 @@
+{
+  "episodes": 2,
+  "pursuer_wins": 2,
+  "escaper_wins": 0,
+  "unresolved": 0,
+  "pursuer_win_rate": 1.0,
+  "escaper_win_rate": 0.0,
+  "escaper_win_rate_ci95_low": 0.0,
+  "escaper_win_rate_ci95_high": 0.6576280471103807,
+  "mean_steps": 458.5,
+  "mean_hits": 3.0,
+  "mean_blue_hp": -2.0,
+  "mean_min_dist": 0.7043780690448995,
+  "mean_alive_reds": 3.0,
+  "corner_episodes": 0,
+  "corner_escaper_win_rate": null,
+  "elapsed_seconds": 3.2981534004211426,
+  "environment": "code2/train.py",
+  "final_training_stage": 9.0,
+  "stage": 9.0,
+  "seed": 26210,
+  "red_model": "mappo_stage35_capture_v3_stage_35_best",
+  "escape_model": "escape_escape_hp_v1_best",
+  "episodes_detail": [
+    {
+      "pursuer_win": true,
+      "escaper_win": false,
+      "unresolved": false,
+      "steps": 325,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.7017783148738149,
+      "alive_reds": 3,
+      "corner_episode": false
+    },
+    {
+      "pursuer_win": true,
+      "escaper_win": false,
+      "unresolved": false,
+      "steps": 592,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.706977823215984,
+      "alive_reds": 3,
+      "corner_episode": false
+    }
+  ]
+}

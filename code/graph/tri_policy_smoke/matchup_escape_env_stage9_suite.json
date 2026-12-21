@@ -1,0 +1,152 @@
+{
+  "environment": "code2/train.py",
+  "final_training_stage": 9.0,
+  "stage": 9.0,
+  "stage_config": {
+    "blue_speed_ratio": 1.0,
+    "red_agents": 3,
+    "red_rule_weight": 0.0,
+    "obstacles": 8
+  },
+  "seed": 26210,
+  "episodes_per_mode": 2,
+  "summaries": {
+    "matchup": {
+      "test_mode": "matchup",
+      "red_policy": "trained_red",
+      "blue_policy": "trained_blue",
+      "episodes": 2,
+      "pursuer_wins": 1,
+      "escaper_wins": 1,
+      "unresolved": 0,
+      "pursuer_win_rate": 0.5,
+      "escaper_win_rate": 0.5,
+      "escaper_win_rate_ci95_low": 0.09452865480086614,
+      "escaper_win_rate_ci95_high": 0.9054713451991339,
+      "mean_steps": 562.5,
+      "mean_hits": 1.5,
+      "mean_blue_hp": 49.0,
+      "mean_min_dist": 0.7377068388298095,
+      "mean_alive_reds": 3.0,
+      "corner_episodes": 0,
+      "corner_escaper_win_rate": null,
+      "elapsed_seconds": 6.097365379333496
+    },
+    "pursuer-vs-fixed-escaper": {
+      "test_mode": "pursuer-vs-fixed-escaper",
+      "red_policy": "trained_red",
+      "blue_policy": "fixed_flee_centroid",
+      "episodes": 2,
+      "pursuer_wins": 1,
+      "escaper_wins": 1,
+      "unresolved": 0,
+      "pursuer_win_rate": 0.5,
+      "escaper_win_rate": 0.5,
+      "escaper_win_rate_ci95_low": 0.09452865480086614,
+      "escaper_win_rate_ci95_high": 0.9054713451991339,
+      "mean_steps": 663.0,
+      "mean_hits": 1.5,
+      "mean_blue_hp": 49.0,
+      "mean_min_dist": 0.7294207185503682,
+      "mean_alive_reds": 3.0,
+      "corner_episodes": 0,
+      "corner_escaper_win_rate": null,
+      "elapsed_seconds": 5.629842281341553
+    },
+    "escaper-vs-fixed-pursuer": {
+      "test_mode": "escaper-vs-fixed-pursuer",
+      "red_policy": "fixed_rule_red",
+      "blue_policy": "trained_blue",
+      "episodes": 2,
+      "pursuer_wins": 2,
+      "escaper_wins": 0,
+      "unresolved": 0,
+      "pursuer_win_rate": 1.0,
+      "escaper_win_rate": 0.0,
+      "escaper_win_rate_ci95_low": 0.0,
+      "escaper_win_rate_ci95_high": 0.6576280471103807,
+      "mean_steps": 337.0,
+      "mean_hits": 3.0,
+      "mean_blue_hp": -2.0,
+      "mean_min_dist": 0.7007626357290013,
+      "mean_alive_reds": 3.0,
+      "corner_episodes": 1,
+      "corner_escaper_win_rate": 0.0,
+      "elapsed_seconds": 3.8200623989105225
+    }
+  },
+  "episodes_detail": {
+    "matchup": [
+      {
+        "pursuer_win": true,
+        "escaper_win": false,
+        "unresolved": false,
+        "steps": 325,
+        "hits": 3,
+        "blue_hp": -2.0,
+        "min_dist": 0.7017727021432412,
+        "alive_reds": 3,
+        "corner_episode": false
+      },
+      {
+        "pursuer_win": false,
+        "escaper_win": true,
+        "unresolved": false,
+        "steps": 800,
+        "hits": 0,
+        "blue_hp": 100.0,
+        "min_dist": 0.7736409755163778,
+        "alive_reds": 3,
+        "corner_episode": false
+      }
+    ],
+    "pursuer-vs-fixed-escaper": [
+      {
+        "pursuer_win": true,
+        "escaper_win": false,
+        "unresolved": false,
+        "steps": 526,
+        "hits": 3,
+        "blue_hp": -2.0,
+        "min_dist": 0.7007908005278423,
+        "alive_reds": 3,
+        "corner_episode": false
+      },
+      {
+        "pursuer_win": false,
+        "escaper_win": true,
+        "unresolved": false,
+        "steps": 800,
+        "hits": 0,
+        "blue_hp": 100.0,
+        "min_dist": 0.7580506365728941,
+        "alive_reds": 3,
+        "corner_episode": false
+      }
+    ],
+    "escaper-vs-fixed-pursuer": [
+      {
+        "pursuer_win": true,
+        "escaper_win": false,
+        "unresolved": false,
+        "steps": 567,
+        "hits": 3,
+        "blue_hp": -2.0,
+        "min_dist": 0.7003800830850211,
+        "alive_reds": 3,
+        "corner_episode": false
+      },
+      {
+        "pursuer_win": true,
+        "escaper_win": false,
+        "unresolved": false,
+        "steps": 107,
+        "hits": 3,
+        "blue_hp": -2.0,
+        "min_dist": 0.7011451883729815,
+        "alive_reds": 3,
+        "corner_episode": true
+      }
+    ]
+  }
+}

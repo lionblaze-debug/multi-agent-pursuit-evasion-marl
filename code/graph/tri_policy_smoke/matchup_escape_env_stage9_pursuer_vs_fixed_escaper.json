@@ -1,0 +1,51 @@
+{
+  "test_mode": "pursuer-vs-fixed-escaper",
+  "red_policy": "trained_red",
+  "blue_policy": "fixed_flee_centroid",
+  "episodes": 2,
+  "pursuer_wins": 1,
+  "escaper_wins": 1,
+  "unresolved": 0,
+  "pursuer_win_rate": 0.5,
+  "escaper_win_rate": 0.5,
+  "escaper_win_rate_ci95_low": 0.09452865480086614,
+  "escaper_win_rate_ci95_high": 0.9054713451991339,
+  "mean_steps": 663.0,
+  "mean_hits": 1.5,
+  "mean_blue_hp": 49.0,
+  "mean_min_dist": 0.7294207185503682,
+  "mean_alive_reds": 3.0,
+  "corner_episodes": 0,
+  "corner_escaper_win_rate": null,
+  "elapsed_seconds": 5.629842281341553,
+  "environment": "code2/train.py",
+  "final_training_stage": 9.0,
+  "stage": 9.0,
+  "seed": 26210,
+  "red_model": "mappo_stage35_capture_v3_stage_35_best",
+  "escape_model": null,
+  "episodes_detail": [
+    {
+      "pursuer_win": true,
+      "escaper_win": false,
+      "unresolved": false,
+      "steps": 526,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.7007908005278423,
+      "alive_reds": 3,
+      "corner_episode": false
+    },
+    {
+      "pursuer_win": false,
+      "escaper_win": true,
+      "unresolved": false,
+      "steps": 800,
+      "hits": 0,
+      "blue_hp": 100.0,
+      "min_dist": 0.7580506365728941,
+      "alive_reds": 3,
+      "corner_episode": false
+    }
+  ]
+}

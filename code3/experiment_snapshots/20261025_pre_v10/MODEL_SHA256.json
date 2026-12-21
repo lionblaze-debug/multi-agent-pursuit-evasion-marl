@@ -1,0 +1,18 @@
+[
+  {
+    "Path": "D:\\AI_Project\\Pendulum-v1\\muti-chase\\code3\\model\\escape_escape_dagger_fixed_aligned088_v1_teacher_pretrain.zip",
+    "Hash": "92E44F5EC90473EEB18695F430944D9ADD851B4E731208AD87F8502691A5837D"
+  },
+  {
+    "Path": "D:\\AI_Project\\Pendulum-v1\\muti-chase\\code3\\model\\escape_vec_normalize_escape_dagger_fixed_aligned088_v1_teacher_pretrain.pkl",
+    "Hash": "CF823FD2ED476FFE024C01B80B4EFD8B20603A9A8A48A25345B729BE93A5C0B4"
+  },
+  {
+    "Path": "D:\\AI_Project\\Pendulum-v1\\muti-chase\\code3\\model\\escape_escape_ppo_v9_shaped_eval_65536.zip",
+    "Hash": "304FEFD4FB61E91B2F5FCB1277DD4587B7AA1A94ED2F9B866AC6DCBB25EC2846"
+  },
+  {
+    "Path": "D:\\AI_Project\\Pendulum-v1\\muti-chase\\code3\\model\\escape_vec_normalize_escape_ppo_v9_shaped_eval_65536.pkl",
+    "Hash": "BCFD8B8555CD1DB11A672817E3DEDF7980DC6852749CFF2EDEF1C0CF16488D84"
+  }
+]

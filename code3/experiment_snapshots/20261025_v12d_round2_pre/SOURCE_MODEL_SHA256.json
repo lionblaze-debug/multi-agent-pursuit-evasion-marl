@@ -1,0 +1,52 @@
+[
+  {
+    "Path": "code3\\train.py",
+    "SHA256": "6F52B670EE197F4BFD203ACD9D7721F180183264590EC1D646E131DC36B01B63",
+    "Length": 263752
+  },
+  {
+    "Path": "code3\\pursuit_train.py",
+    "SHA256": "087734FAC373E15A7866B9CE5FA4701748BCEC215DAC191EE29E88DA9885E151",
+    "Length": 133575
+  },
+  {
+    "Path": "code3\\test_matchup.py",
+    "SHA256": "863C5C5E9D500D1BB3D556E7CA14067A015F182C172EF4B28C8D624AC449B1C0",
+    "Length": 41692
+  },
+  {
+    "Path": "code3\\test_lidar_env.py",
+    "SHA256": "F0322579B27AECB60D5963792333F1B78EFFE69C8FC42FE0F35C1F068122F487",
+    "Length": 6019
+  },
+  {
+    "Path": "code3\\escape_policies.py",
+    "SHA256": "A519F791F98D85D7BDB524165D02DABA36EB2DD1F71BF70057B46BBD3240BA40",
+    "Length": 5364
+  },
+  {
+    "Path": "code3\\diagnose_escape.py",
+    "SHA256": "ED131B52106312217D366C66C4D175B38D69C17C44C2EA4AB86517D44434D373",
+    "Length": 11143
+  },
+  {
+    "Path": "code3\\transfer_checkpoint.py",
+    "SHA256": "59A85A71BE8FF23204D288CAAA6B5B7325A647AC7CC2884BD88E3D89B8C05403",
+    "Length": 9450
+  },
+  {
+    "Path": "code3\\run.ps1",
+    "SHA256": "F95111AF7B62D13B5EDC95D51D53F340780F1638F4326F5BC1783D2F2300DB8D",
+    "Length": 541
+  },
+  {
+    "Path": "code3\\model\\escape_v12c_safety_d3_student_teacher_round_1.zip",
+    "SHA256": "704EC441EF2998521695D963249A83BF7E7E2024AC2AF172FEC345EB968AEF47",
+    "Length": 380720
+  },
+  {
+    "Path": "code3\\model\\escape_vec_normalize_v12c_safety_d3_student_teacher_round_1.pkl",
+    "SHA256": "4839B94AE997850DA47A4BC4AF1F657474A01745979DB85B87A23508965F1851",
+    "Length": 10322
+  }
+]

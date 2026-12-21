@@ -1,0 +1,8 @@
+# Preserve the archived sources byte-for-byte.
+#
+# The three generations are a verbatim archive: every file is byte-identical to
+# the original tree (verified by SHA-256), and the scripts rely on the exact
+# sibling layout to resolve each other through PROJECT_DIR. Disabling the
+# line-ending conversion keeps a fresh clone identical to the archive instead
+# of rewriting every LF as CRLF.
+* -text

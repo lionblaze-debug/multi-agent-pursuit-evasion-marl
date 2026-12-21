@@ -1,0 +1,17 @@
+episode,pursuer_win,escaper_win,distance_capture_win,unresolved,steps,hits,blue_hp,min_dist,alive_reds,corner_episode,pressure_episode,red_policy_mode
+1,True,False,True,False,16,3,-2.0,0.708718370142878,3,False,True,fixed
+2,True,False,True,False,99,3,-2.0,0.6914957620167197,3,True,False,fixed
+3,True,False,True,False,25,3,-2.0,0.7035825893054104,3,False,True,fixed
+4,True,False,True,False,45,3,-2.0,0.7044286746650721,3,False,True,fixed
+5,True,False,True,False,19,3,-2.0,0.6580463869387991,3,False,True,fixed
+6,True,False,True,False,544,3,-2.0,0.6973973696902804,3,False,False,fixed
+7,True,False,True,False,616,3,-2.0,0.7007433631869857,3,False,True,fixed
+8,False,True,True,False,800,0,100.0,0.7486180445282362,3,False,False,fixed
+9,True,False,True,False,711,3,-2.0,0.6566592329358665,3,False,False,fixed
+10,True,False,True,False,402,3,-2.0,0.7051837563317642,3,False,False,fixed
+11,True,False,True,False,450,3,-2.0,0.7013679131828782,3,False,False,fixed
+12,True,False,True,False,70,3,-2.0,0.6723997624003237,3,True,False,fixed
+13,True,False,True,False,48,3,-2.0,0.7085757259293824,3,False,True,fixed
+14,False,True,True,False,800,2,32.0,0.7041369878077393,3,False,True,fixed
+15,True,False,True,False,677,3,-2.0,0.7022088408490181,3,False,False,fixed
+16,True,False,True,False,13,3,-2.0,0.7022147159639287,3,False,True,fixed

@@ -1,0 +1,149 @@
+{
+  "config": {
+    "episodes": 16,
+    "seed": 26210,
+    "sims": 8,
+    "stage": 9.0,
+    "scenario_mode": "mixed",
+    "output_dir": "code2\\graph\\teacher_fixed_mixed_16_feasibility"
+  },
+  "summary": {
+    "episodes": 16,
+    "wins": 5,
+    "win_rate": 0.3125,
+    "avg_steps": 417.875,
+    "avg_hits": 2.625,
+    "avg_min_dist": 0.6870471923766042,
+    "elapsed": 611.7472240924835
+  },
+  "episodes": [
+    {
+      "escaper_win": false,
+      "captured": true,
+      "steps": 17,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.6758229246111456
+    },
+    {
+      "escaper_win": false,
+      "captured": true,
+      "steps": 317,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.6756183681012197
+    },
+    {
+      "escaper_win": false,
+      "captured": true,
+      "steps": 25,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.667751227408135
+    },
+    {
+      "escaper_win": false,
+      "captured": true,
+      "steps": 81,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.6454843084770128
+    },
+    {
+      "escaper_win": false,
+      "captured": true,
+      "steps": 306,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.7032474236838333
+    },
+    {
+      "escaper_win": false,
+      "captured": true,
+      "steps": 176,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.6529604697698084
+    },
+    {
+      "escaper_win": false,
+      "captured": true,
+      "steps": 446,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.6495449392189104
+    },
+    {
+      "escaper_win": true,
+      "captured": false,
+      "steps": 800,
+      "hits": 2,
+      "blue_hp": 32.0,
+      "min_dist": 0.8038660197310393
+    },
+    {
+      "escaper_win": false,
+      "captured": true,
+      "steps": 340,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.689248075795715
+    },
+    {
+      "escaper_win": false,
+      "captured": true,
+      "steps": 682,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.7000576191918173
+    },
+    {
+      "escaper_win": false,
+      "captured": true,
+      "steps": 276,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.6691555256095459
+    },
+    {
+      "escaper_win": true,
+      "captured": false,
+      "steps": 800,
+      "hits": 2,
+      "blue_hp": 32.0,
+      "min_dist": 0.6967426275779325
+    },
+    {
+      "escaper_win": true,
+      "captured": false,
+      "steps": 800,
+      "hits": 2,
+      "blue_hp": 32.0,
+      "min_dist": 0.700038756684784
+    },
+    {
+      "escaper_win": true,
+      "captured": false,
+      "steps": 800,
+      "hits": 1,
+      "blue_hp": 66.0,
+      "min_dist": 0.72177283886214
+    },
+    {
+      "escaper_win": true,
+      "captured": false,
+      "steps": 800,
+      "hits": 2,
+      "blue_hp": 32.0,
+      "min_dist": 0.6627772744548955
+    },
+    {
+      "escaper_win": false,
+      "captured": true,
+      "steps": 20,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.6786666788477318
+    }
+  ]
+}

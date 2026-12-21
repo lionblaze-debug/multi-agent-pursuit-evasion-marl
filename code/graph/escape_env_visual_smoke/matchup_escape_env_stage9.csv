@@ -1,0 +1,2 @@
+episode,pursuer_win,escaper_win,unresolved,steps,hits,blue_hp,min_dist,alive_reds,corner_episode
+1,True,False,False,325,3,-2.0,0.7017783148738149,3,False

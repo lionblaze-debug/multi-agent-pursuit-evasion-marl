@@ -1,0 +1,38 @@
+2026-10-23 19:05:25.436536: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-10-23 19:05:45.808995: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+🚀 逃逸模型训练启动 (Sims: 8) [escape_fixed_rule_repair_v20b_open_guidance_pressure_smoke]
+   从 escape_escape_fixed_rule_repair_v16_student_guarded_smoke_last 加载，起始阶段 9.0
+   阶段序列: [7, 8, 9]
+   红球策略池: MAPPO=0.2, 规则=0.0, 随机=0.0, 固定=0.8, 分层=True
+   规则追击速度=0.72x, 固定追击速度=0.92x
+   固定追击教师 DAgger: enabled=True, epochs=2, lr=5e-05, weight=0.5, interval=1, min_samples=2048
+   教师独立预热: steps=0, source=mixed, dagger_rounds=0, success_episodes=64, epochs=120, min_epochs=30, lr=0.00025, target=(0.015, 0.008, 0.004), action_weight=1.0, norm_weight=5.0
+   观测维度: 104
+   墙角专项训练: prob=0.15, wall_clear=(0.3, 0.6), red_dist=(1.0, 1.6), spread=60.0°±5.0°, obs_reduction=3, z_jitter=0.15
+   场景模式: train=mixed, eval=normal
+   混合起点: pressure=0.70, post_hit=0.15, corner=0.15
+   新奖励项: open_direction=0.350, open_penalty=0.500, center=0.000, center_radius=3.00, open_pressure=0.25, open_min_clearance=0.20
+   晋级判定: 用 non_corner_sr（不污染）
+   EVAL_EPISODES: 8
+   连续达标要求: 3 次
+
+🔍 检测加载文件可用性 (优先 escape_escape_fixed_rule_repair_v16_student_guarded_smoke_last)...
+   模型路径: D:\AI_Project\Pendulum-v1\muti-chase\code2\model\escape_escape_fixed_rule_repair_v16_student_guarded_smoke_last.zip
+   ✅ 找到 escape_escape_fixed_rule_repair_v16_student_guarded_smoke_last: 2026-10-23 15:10:07.144028
+✅ 追击模型加载成功: D:\AI_Project\Pendulum-v1\muti-chase\code\model\mappo_stage35_generalist_v2_stage_35_best
+
+📦 从 escape_escape_fixed_rule_repair_v16_student_guarded_smoke_last 继续训练
+C:\Users\18041\.conda\envs\DQNFlappyBird\Lib\site-packages\stable_baselines3\common\utils.py:168: UserWarning: get_schedule_fn() is deprecated, please use FloatSchedule() instead
+  warnings.warn("get_schedule_fn() is deprecated, please use FloatSchedule() instead")
+C:\Users\18041\.conda\envs\DQNFlappyBird\Lib\site-packages\stable_baselines3\common\utils.py:214: UserWarning: constant_fn() is deprecated, please use ConstantSchedule() instead
+  warnings.warn("constant_fn() is deprecated, please use ConstantSchedule() instead")
+🚀 起始阶段: 9.0
+   [MAPPO] MAPPO追击: 存活率=50.0% (n=2)
+   [FIXED] 固定追击: 存活率=33.3% (n=6)
+
+🧪 T=14727744 | Stage=9.0 | 存活率=37.5% (阈值50%) | 平均步数=561 | Score=594.1 | 最近距离=0.81m | 平均被撞=2.0次 | Ent=0.0400 | Time=182.4s
+   📊 正常场景: 成功率=37.5% (n=8)
+   R[surv=120.5 radial=-16.7 emerg=7.1 safe=17.2 sr=-15.6 wall=-75.0 block=28.3 encirc=-3.0 open_dir=0.0 center=0.0 lat=9.9 margin=32.6 near=0.0 evade=-9.3 clear=0.0 hit=-100.0 recover=0.0 term=-81.2]
+   [BEST GATE] eligible=False | robust_min=45% | fixed=33.3%<65%
+[TEACHER:dagger] n=47760 | DirMSE 0.5184 -> 0.5184 | ExecActionMSE 1.058 -> 1.058 | ExecNormMSE 0.491 -> 0.491 | meanRawNorm 26.903 -> 26.903 | update=rolled_back | epochs=2/2 | updates=400
+✅ 训练结束

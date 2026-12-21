@@ -1,0 +1,37 @@
+{
+  "episodes": 1,
+  "pursuer_wins": 1,
+  "escaper_wins": 0,
+  "escaper_timeout_wins": 0,
+  "escaper_elimination_wins": 0,
+  "pursuer_win_rate": 1.0,
+  "escaper_win_rate": 0.0,
+  "pursuer_win_rate_ci95_low": 0.20654329147389294,
+  "pursuer_win_rate_ci95_high": 1.0,
+  "mean_steps": 515.0,
+  "mean_hits": 0.0,
+  "mean_blue_hp": 100.0,
+  "mean_min_dist": 1.0942858976412164,
+  "mean_alive_reds": 3.0,
+  "fatal_collision_rate": 0.0,
+  "elapsed_seconds": 5.182000398635864,
+  "stage": 35,
+  "seed": 26210,
+  "red_model": "mappo_stage35_capture_v3_stage_35_best",
+  "escape_model": "escape_escape_hp_v1_best",
+  "episodes_detail": [
+    {
+      "pursuer_win": true,
+      "escaper_win": false,
+      "steps": 515,
+      "hits": 0,
+      "blue_hp": 100.0,
+      "min_dist": 1.0942858976412164,
+      "alive_reds": 3,
+      "fatal_collision": false,
+      "blue_policy_mode": "escape",
+      "escaper_by_timeout": false,
+      "escaper_by_elimination": false
+    }
+  ]
+}

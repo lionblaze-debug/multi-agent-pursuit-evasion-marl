@@ -1,0 +1,21 @@
+# Base environment: conda env 'DQNFlappyBird' (Python 3.9.13, Windows x64).
+# Versions below are the ones that produced the committed result files.
+#
+# NumPy is installed separately into a compatibility overlay -- see
+# setup_env.ps1 and docs/reproduction.md for why.
+
+torch==2.8.0
+stable-baselines3==2.7.1
+gymnasium==0.29.1
+mujoco==3.3.7
+matplotlib==3.7.2
+pandas==2.3.3
+scipy==1.13.1
+cloudpickle==2.0.0
+tqdm==4.64.1
+pillow==9.2.0
+opencv-python==4.13.0.90
+tensorboard==2.20.0
+
+# Compatibility overlay (pip install --target .venv_np_full numpy==1.26.4)
+numpy==1.26.4

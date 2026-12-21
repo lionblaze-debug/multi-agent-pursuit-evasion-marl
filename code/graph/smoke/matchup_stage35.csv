@@ -1,0 +1,5 @@
+episode,pursuer_win,escaper_win,steps,hits,blue_hp,min_dist,alive_reds,fatal_collision,blue_policy_mode,escaper_by_timeout,escaper_by_elimination
+1,True,False,67,0,100.0,1.0877592212604694,3,False,escape,False,False
+2,True,False,515,0,100.0,1.0943168909065533,3,False,escape,False,False
+3,True,False,451,0,100.0,1.097657980095463,3,False,escape,False,False
+4,True,False,290,0,100.0,1.0563330857958406,3,False,escape,False,False

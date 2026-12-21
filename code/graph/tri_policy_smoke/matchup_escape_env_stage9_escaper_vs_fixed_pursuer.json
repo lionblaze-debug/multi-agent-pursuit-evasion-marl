@@ -1,0 +1,51 @@
+{
+  "test_mode": "escaper-vs-fixed-pursuer",
+  "red_policy": "fixed_rule_red",
+  "blue_policy": "trained_blue",
+  "episodes": 2,
+  "pursuer_wins": 2,
+  "escaper_wins": 0,
+  "unresolved": 0,
+  "pursuer_win_rate": 1.0,
+  "escaper_win_rate": 0.0,
+  "escaper_win_rate_ci95_low": 0.0,
+  "escaper_win_rate_ci95_high": 0.6576280471103807,
+  "mean_steps": 337.0,
+  "mean_hits": 3.0,
+  "mean_blue_hp": -2.0,
+  "mean_min_dist": 0.7007626357290013,
+  "mean_alive_reds": 3.0,
+  "corner_episodes": 1,
+  "corner_escaper_win_rate": 0.0,
+  "elapsed_seconds": 3.8200623989105225,
+  "environment": "code2/train.py",
+  "final_training_stage": 9.0,
+  "stage": 9.0,
+  "seed": 26210,
+  "red_model": null,
+  "escape_model": "escape_escape_hp_v1_best",
+  "episodes_detail": [
+    {
+      "pursuer_win": true,
+      "escaper_win": false,
+      "unresolved": false,
+      "steps": 567,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.7003800830850211,
+      "alive_reds": 3,
+      "corner_episode": false
+    },
+    {
+      "pursuer_win": true,
+      "escaper_win": false,
+      "unresolved": false,
+      "steps": 107,
+      "hits": 3,
+      "blue_hp": -2.0,
+      "min_dist": 0.7011451883729815,
+      "alive_reds": 3,
+      "corner_episode": true
+    }
+  ]
+}

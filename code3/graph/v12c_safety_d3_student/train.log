@@ -1,0 +1,47 @@
+2026-10-25 09:35:17.997323: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-10-25 09:35:25.280497: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+C:\Users\18041\AppData\Roaming\Python\Python39\site-packages\pandas\core\computation\expressions.py:21: UserWarning: Pandas requires version '2.8.4' or newer of 'numexpr' (version '2.8.3' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+C:\Users\18041\AppData\Roaming\Python\Python39\site-packages\pandas\core\arrays\masked.py:61: UserWarning: Pandas requires version '1.3.6' or newer of 'bottleneck' (version '1.3.5' currently installed).
+  from pandas.core import (
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+🚀 逃逸模型训练启动 (Sims: 8) [v12c_safety_d3_student]
+   从 escape_v12a_vertical_breakout_fixed_last 加载，起始阶段 9.0
+   阶段序列: [9]
+   红球策略池: MAPPO=0.0, 规则=0.5, 随机=0.0, 固定=1.0, 分层=True
+   规则追击速度=0.72x, 固定追击速度=0.88x
+   固定追击教师 DAgger: enabled=True, epochs=4, lr=0.0001, weight=1.0, interval=4, min_samples=2048
+   教师独立预热: steps=12288, source=student, action_reuse=4, dagger_cache=False, strict_labels=True, all_state_labels=False, dagger_rounds=1, success_episodes=64, safety_intervention=True, intervention=(3.0, 1.0, 0.0), epochs=100, min_epochs=40, lr=0.00015, target=(0.015, 0.008, 0.004), action_weight=1.0, norm_weight=5.0
+   观测维度: 152
+   墙角专项训练: prob=0.1, wall_clear=(0.3, 0.6), red_dist=(1.0, 1.6), spread=60.0°±5.0°, obs_reduction=3, z_jitter=0.15
+   场景模式: train=mixed, eval=normal, red_spawn=uniform, special_obs_reduction=None
+   混合起点: pressure=0.30, post_hit=0.00, corner=0.10
+   新奖励项: open_direction=0.000, open_penalty=0.000, open_progress=0.000, center=0.000, vertical=0.000, vertical_dist=2.20, vertical_pressure=0.50, vertical_safe=0.000, vertical_safe_dist=2.20, vertical_safe_pressure=0.30, vertical_boundary=0.000, vertical_boundary_dist=0.85, vertical_red_bias=0.20, breakout=0.000, breakout_event=0.000, breakout_dist=1.25, breakout_event_dist=1.45, center_radius=3.00, center_pressure=0.50, open_pressure=0.50, open_clearance_scale=0.20, open_progress_scale=0.20, encircle_penalty=0.10
+   晋级判定: 用 non_corner_sr（不污染）
+   EVAL_EPISODES: 96
+   连续达标要求: 3 次
+
+🔍 检测加载文件可用性 (优先 escape_v12a_vertical_breakout_fixed_last)...
+   模型路径: D:\AI_Project\Pendulum-v1\muti-chase\code3\model\escape_v12a_vertical_breakout_fixed_last.zip
+   ✅ 找到 escape_v12a_vertical_breakout_fixed_last: 2026-10-25 08:54:15.755890
+
+📦 从 escape_v12a_vertical_breakout_fixed_last 继续训练
+C:\Users\18041\AppData\Roaming\Python\Python39\site-packages\stable_baselines3\common\utils.py:168: UserWarning: get_schedule_fn() is deprecated, please use FloatSchedule() instead
+  warnings.warn("get_schedule_fn() is deprecated, please use FloatSchedule() instead")
+C:\Users\18041\AppData\Roaming\Python\Python39\site-packages\stable_baselines3\common\utils.py:214: UserWarning: constant_fn() is deprecated, please use ConstantSchedule() instead
+  warnings.warn("constant_fn() is deprecated, please use ConstantSchedule() instead")
+🚀 起始阶段: 9.0
+[TEACHER:collect] progress=2048/12288 labels=1652
+[TEACHER:collect] progress=4096/12288 labels=3580
+[TEACHER:collect] progress=6144/12288 labels=5583
+[TEACHER:collect] progress=8192/12288 labels=7479
+[TEACHER:collect] progress=10240/12288 labels=8799
+[TEACHER:collect] progress=12288/12288 labels=10277
+[TEACHER:collect] env_steps=12288 labels=10277 label_rate=0.836 rollout=deterministic intervention=True intervention_rate=0.476
+[TEACHER:hybrid] round=1/2 success=0 student=10277 total=10277 rollout=deterministic
+[TEACHER:pretrain] n=10277 | DirMSE 0.6031 -> 0.0168 | ExecActionMSE 0.397 -> 0.017 | ExecNormMSE 0.242 -> 0.001 | meanRawNorm 0.569 -> 0.998 | update=kept | epochs=100/100 | updates=8860
+💾 DAgger 轮次检查点: D:\AI_Project\Pendulum-v1\muti-chase\code3\model\escape_v12c_safety_d3_student_teacher_round_1.zip
+[TEACHER:collect] progress=2048/12288 labels=1518
