@@ -6,7 +6,12 @@ Checks, in order:
   1. the Python interpreter version,
   2. that the NumPy 1.26 compatibility overlay is the active NumPy,
   3. that every third-party package imports,
-  4. that the sibling-folder path contract the scripts rely on still holds.
+  4. that the sibling-folder path contract the scripts rely on still holds,
+  5. that the recorded experiment outputs are present.
+
+The overlay is activated automatically (it is prepended to sys.path) so that
+this script measures the environment the training code actually runs in,
+not whatever the caller happened to have on PYTHONPATH.
 
 Usage::
 
@@ -22,8 +27,10 @@ import os
 import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OVERLAY_DIR = os.path.join(REPO_ROOT, ".venv_np_full")
 
 EXPECTED_NUMPY_PREFIX = "1.26"
+
 # Import order matters on Windows: importing torch *before* mujoco makes the
 # MuJoCo DLL fail to initialise (OSError: [WinError 1114]) because torch has
 # already pulled in a conflicting OpenMP runtime. The archived scripts import
@@ -55,6 +62,19 @@ PATH_CONTRACT = (
 )
 
 
+def activate_overlay():
+    """Put the local NumPy overlay at the front of sys.path.
+
+    Returns the overlay path, or None when no overlay is present.
+    """
+    if not os.path.isdir(os.path.join(OVERLAY_DIR, "numpy")):
+        return None
+    if OVERLAY_DIR in sys.path:
+        sys.path.remove(OVERLAY_DIR)
+    sys.path.insert(0, OVERLAY_DIR)
+    return OVERLAY_DIR
+
+
 class Report:
     def __init__(self):
         self.failures = 0
@@ -82,8 +102,15 @@ def check_interpreter(report):
         report.fail("Python " + text + " is older than the required 3.9")
 
 
-def check_numpy(report):
+def check_numpy(report, overlay):
     print("NumPy compatibility overlay")
+    if overlay is None:
+        report.fail(
+            "no NumPy overlay at " + OVERLAY_DIR + " -- run setup_env.ps1"
+        )
+    else:
+        report.ok("overlay found at " + overlay)
+
     try:
         import numpy
     except ImportError as error:
@@ -94,10 +121,11 @@ def check_numpy(report):
     if numpy.__version__.startswith(EXPECTED_NUMPY_PREFIX):
         report.ok("numpy version is in the expected " + EXPECTED_NUMPY_PREFIX + ".x range")
     else:
-        report.warn(
+        report.fail(
             "numpy " + numpy.__version__
-            + " is active instead of the " + EXPECTED_NUMPY_PREFIX + ".x overlay;",
-            "run setup_env.ps1 and launch through run.ps1",
+            + " is active instead of the " + EXPECTED_NUMPY_PREFIX
+            + ".x overlay; the saved VecNormalize .pkl statistics need NumPy 1.x."
+            + " Use a Python 3.9 interpreter and run setup_env.ps1."
         )
 
 
@@ -117,12 +145,12 @@ def check_path_contract(report):
     print("Sibling-folder path contract")
     for generation, relative in PATH_CONTRACT:
         target = os.path.join(REPO_ROOT, generation, relative)
-        exists = os.path.exists(target)
-        if not exists:
+        if not os.path.exists(target):
             message = "{0}/{1} is missing".format(generation, relative)
             if relative == "model":
                 report.warn(
-                    message + " (checkpoints are git-ignored; retrain or restore them to evaluate)"
+                    message
+                    + " (checkpoints are git-ignored; retrain them or restore them to evaluate)",
                 )
             else:
                 report.fail(message)
@@ -145,16 +173,17 @@ def check_graph_outputs(report):
 
 
 def main():
+    overlay = activate_overlay()
+
     print("muti-chase-legacy environment check")
     print("repository root: " + REPO_ROOT)
     print("")
     report = Report()
     check_interpreter(report)
-    check_numpy(report)
+    check_numpy(report, overlay)
     check_packages(report)
     check_path_contract(report)
     check_graph_outputs(report)
-    print("")
     print("")
     print("{0} failure(s), {1} warning(s)".format(report.failures, report.warnings))
     return 1 if report.failures else 0

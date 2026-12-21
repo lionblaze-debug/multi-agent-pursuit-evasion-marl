@@ -36,6 +36,13 @@ def main(argv):
     if script_dir not in sys.path:
         sys.path.insert(0, script_dir)
 
+    # Activate the NumPy 1.26 compatibility overlay if it exists, so that the
+    # script sees the same environment as run.ps1 gives it.
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    overlay = os.path.join(repo_root, ".venv_np_full")
+    if os.path.isdir(os.path.join(overlay, "numpy")) and overlay not in sys.path:
+        sys.path.insert(0, overlay)
+
     sys.argv = [script] + extra
 
     # Must happen before anything imports torch.
