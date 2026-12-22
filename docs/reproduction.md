@@ -28,9 +28,12 @@ pip install -r requirements.txt
 ## 1. Build the NumPy compatibility overlay
 
 The base environment ships NumPy 2.x, whose binary layout is incompatible with
-the TensorFlow stack in the same environment, and the saved `VecNormalize`
-statistics in `model/*.pkl` were pickled with NumPy 1.x. The original project
-therefore shadowed NumPy with a 1.26.4 overlay placed on `PYTHONPATH`.
+the TensorFlow stack in the same environment. The original project therefore
+shadowed NumPy with a 1.26.4 overlay placed on `PYTHONPATH`.
+
+> The overlay also makes the checkpoints readable, but not automatically: 112 of
+> the 150 archived `model/*.pkl` files were pickled under NumPy 2.x and need
+> the compatibility alias of section 4b.
 
 ```powershell
 .\setup_env.ps1

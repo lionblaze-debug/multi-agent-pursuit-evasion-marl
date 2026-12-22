@@ -262,8 +262,9 @@ Three environment details are load-bearing and are handled by the harness:
 
 1. **Python 3.9** - the NumPy compatibility overlay is a `cp39` build.
 2. **A NumPy 1.26.4 overlay** on `PYTHONPATH` - the base environment ships
-   NumPy 2.x, which clashes with its TensorFlow stack, and the saved
-   VecNormalize statistics were pickled with NumPy 1.x.
+   NumPy 2.x, which clashes with its TensorFlow stack. Note that 112 of the
+   150 archived checkpoints were pickled under NumPy 2.x and need the
+   compatibility alias of point 4.
 3. **MuJoCo must be imported before PyTorch** - the opposite order makes the
    MuJoCo DLL fail to initialise on Windows (WinError 1114). `run.ps1`
    launches every script through `scripts/_run.py` to enforce this.
