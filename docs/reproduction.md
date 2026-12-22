@@ -71,16 +71,25 @@ seconds and need no checkpoint. Verified state of this archive:
 | `code2` | `test_train_rules.py` | **PASS** - 49 tests |
 | `code3` | `test_lidar_env.py` | **PASS** - 5 tests |
 | `code` | `test_train_rules.py` | **FAIL** - 17 tests, 14 errors + 3 failures |
+| `code` | `test_aligned_env.py` | **FAIL** - 4 tests, 4 errors |
 
-The v1 failure is **pre-existing in the archive**: `code/test_train_rules.py`
-was written against a newer `train.py` than the one archived in `code/`. It
-asserts on symbols such as `blue_hit_reward_multiplier`, `BLUE_DAMAGE_PER_HIT`,
-`CLOSE_CONTACT_BLUE_HP`, `surround_open_reward` and `set_vec_env_curriculum`,
-none of which the archived `code/train.py` defines. The identical failure list
-appears when the same suite is run in the original source tree, so it is a
-property of the archive rather than of this packaging. The archived code was
-left untouched on purpose; v2 and v3 are the generations that still carry a
-green test suite.
+The v1 failures are **pre-existing in the archive**: `code/test_train_rules.py`
+and `code/test_aligned_env.py` were both written against a newer `train.py`
+than the one archived in `code/`. The first asserts on symbols such as
+`blue_hit_reward_multiplier`, `BLUE_DAMAGE_PER_HIT`, `CLOSE_CONTACT_BLUE_HP`,
+`surround_open_reward` and `set_vec_env_curriculum`; the second instantiates
+`train.AlignedEscapePursuitVecEnv`. None of them exist in the archived
+`code/train.py`. The identical failure lists appear when the same suites are
+run in the original source tree, so this is a property of the archive rather
+than of this packaging. The archived code was left untouched on purpose; v2
+and v3 are the generations that still carry a green test suite.
+
+### Scripts that were removed
+
+The generation folders hold only the core pipeline scripts. 14 diagnostic,
+viewer and superseded scripts (5000 lines) were removed - see the "What was
+removed" section of the README for the full list. Nothing the pipeline needs
+was removed, and the upstream `code4` does not depend on any of them.
 
 ## 4. Import order matters (MuJoCo before PyTorch)
 
@@ -194,7 +203,7 @@ the `code/model` folder restored from a local backup:
 | clone | `git clone <repo>` | 536 files, HEAD `728889d` | < 1 s |
 | overlay | `.\setup_env.ps1` | pip fetched the cp39 wheel, overlay built, probe passed | 25 s |
 | env check | `python scripts\verify_env.py` | 0 failures, 0 warnings | 20 s |
-| tests | `.\scripts\run_tests.ps1` | code2 49 PASS, code3 5 PASS, code 17 FAIL (pre-existing) | 20 s |
+| tests | `.\scripts\run_tests.ps1` | code2 49 PASS, code3 5 PASS, code 17 + 4 FAIL (pre-existing) | 20 s |
 | train v2 | `run.ps1 code2 train.py --timesteps 2000 --output-tag repro_smoke` | exit 0, `escape_repro_smoke_last.zip` (13.8 MB) + vecnorm written | 1356 s |
 | transfer | `run.ps1 code3 transfer_checkpoint.py --source-model <abs .zip> --source-vecnorm <abs .pkl> --output-tag repro_smoke` | exit 0, `target_obs_dim=152`, lidar checkpoint written | 40 s |
 | evaluate v2 | `run.ps1 code test_matchup.py --episodes 8 --test-mode escaper-vs-fixed-pursuer --seed 26210 --escape-model escape_repro_smoke_last --escape-vecnorm escape_vec_normalize_repro_smoke_last.pkl --output-dir graph\repro_smoke` | exit 0, JSON + CSV + PNG written | 53 s |

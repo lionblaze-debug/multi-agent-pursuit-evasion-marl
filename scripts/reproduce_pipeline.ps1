@@ -123,8 +123,9 @@ $srcNorm = Join-Path $repoRoot ("code2\model\" + $EscapeVecNorm)
 
 Invoke-Step "stage 0a - environment check" $repoRoot "python scripts\verify_env.py"
 Invoke-Step "stage 0b - unit tests (code)"  (Join-Path $repoRoot "code")  "python test_train_rules.py"
-Invoke-Step "stage 0c - unit tests (code2)" (Join-Path $repoRoot "code2") "python test_train_rules.py"
-Invoke-Step "stage 0d - unit tests (code3)" (Join-Path $repoRoot "code3") "python test_lidar_env.py"
+Invoke-Step "stage 0c - unit tests (code, aligned env)"  (Join-Path $repoRoot "code")  "python test_aligned_env.py"
+Invoke-Step "stage 0d - unit tests (code2)" (Join-Path $repoRoot "code2") "python test_train_rules.py"
+Invoke-Step "stage 0e - unit tests (code3)" (Join-Path $repoRoot "code3") "python test_lidar_env.py"
 
 Invoke-Step "stage 1 - train pursuer (code)" (Join-Path $repoRoot "code") "python train.py"
 Invoke-Step "stage 2 - train escaper (code2)" (Join-Path $repoRoot "code2") $train2

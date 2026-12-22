@@ -36,6 +36,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 
 $suites = @(
     @{ Gen = "code";  Script = "test_train_rules.py" },
+    @{ Gen = "code";  Script = "test_aligned_env.py" },
     @{ Gen = "code2"; Script = "test_train_rules.py" },
     @{ Gen = "code3"; Script = "test_lidar_env.py" }
 )
@@ -69,6 +70,6 @@ Write-Host ("passed: " + (($results | Where-Object { $_.Status -eq "PASS" }).Cou
             " / " + $results.Count) -ForegroundColor Green
 
 if (($results | Where-Object { $_.Status -eq "FAIL" }).Count -gt 0) {
-    Write-Host "Note: the v1 (code) suite fails identically in the original archive; see docs/reproduction.md." -ForegroundColor Yellow
+    Write-Host "Note: the v1 (code) suites fail identically in the original archive; see docs/reproduction.md." -ForegroundColor Yellow
 }
 exit 0

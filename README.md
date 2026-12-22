@@ -2,8 +2,9 @@
 
 > 多智能体追逃（pursuit / escape）研究代码的 **前三代归档**，整理为可复现的 GitHub 仓库形式。
 
-本仓库包含 `code`、`code2`、`code3` 三代训练与评测代码，以及三代累计的 **184 份实验结果**。
-三代代码按字节原样保留（仅移除 `__pycache__`），因此其内部的兄弟目录路径约定依然成立。
+本仓库包含 `code`、`code2`、`code3` 三代**核心可复现框架**，以及三代累计的 **184 份实验结果**。
+保留的核心脚本按字节原样保留（仅移除 `__pycache__`），因此其内部的兄弟目录路径约定依然成立；
+14 个诊断性 / 过时脚本已移除，详见「已移除的代码」一节。
 
 ---
 
@@ -14,9 +15,9 @@
 
 | 代 | 目录 | 角色 | 环境 | 入口 |
 | --- | --- | --- | --- | --- |
-| v1 | `code/` | 训练**追捕者** | stage-35 课程 `MultiChaseMasterEnv` | `train.py` `test.py` `test_matchup.py` `diagnose_stage35.py` |
-| v2 | `code2/` | 训练**逃跑者** | `EscapeMasterEnv` + `EscapeCurriculum`，读取 `code/model` 的追捕者 | `train.py` `test_train_rules.py` `diagnose_matchup.py` `evaluate_teacher.py` |
-| v3 | `code3/` | **64-ray LiDAR** 观测版，逃跑者与追捕者对齐训练 | `train.py` `pursuit_train.py` `transfer_checkpoint.py` | `transfer_checkpoint.py` `test_matchup.py` `test_lidar_env.py` |
+| v1 | `code/` | 训练**追捕者** | stage-35 课程 `MultiChaseMasterEnv` | `train.py` `test_matchup.py` `escape_policies.py` `test_train_rules.py` `test_aligned_env.py` |
+| v2 | `code2/` | 训练**逃跑者** | `EscapeMasterEnv` + `EscapeCurriculum`，读取 `code/model` 的追捕者 | `train.py` `test_train_rules.py` |
+| v3 | `code3/` | **64-ray LiDAR** 观测版，逃跑者与追捕者对齐训练 | `train.py` `pursuit_train.py` `transfer_checkpoint.py` | `transfer_checkpoint.py` `test_matchup.py` `test_lidar_env.py` `escape_policies.py` |
 
 代际关系与依赖图见 [`docs/lineage.md`](docs/lineage.md)。
 
@@ -49,6 +50,7 @@ python scripts\verify_env.py        # 环境自检
 | `code2/test_train_rules.py` | **PASS** — 49 tests |
 | `code3/test_lidar_env.py` | **PASS** — 5 tests |
 | `code/test_train_rules.py` | **FAIL** — 17 tests，14 errors + 3 failures |
+| `code/test_aligned_env.py` | **FAIL** — 4 tests，4 errors（引用了归档 `train.py` 中不存在的 `AlignedEscapePursuitVecEnv`） |
 | `scripts/index_results.py` | **PASS** — 索引 184 份结果 |
 | 端到端复现（全新 clone → 训练 → 评测 → 索引） | **PASS** — 见下 |
 
@@ -58,12 +60,50 @@ python scripts\verify_env.py        # 环境自检
 重建索引（185 行 = 184 条归档结果 + 1 条新结果，归档行逐条未变）。
 完整命令与实测耗时见 [`docs/reproduction.md`](docs/reproduction.md) 第 9 节。
 
-v1 套件的失败是**归档本身既有的问题**：`code/test_train_rules.py` 是对着比归档版
-`code/train.py` 更新的代码写的，它断言的 `blue_hit_reward_multiplier`、
-`BLUE_DAMAGE_PER_HIT`、`CLOSE_CONTACT_BLUE_HP`、`surround_open_reward`、
-`set_vec_env_curriculum` 等符号在归档的 `code/train.py` 中并不存在。
+v1 两个套件的失败是**归档本身既有的问题**：`code/test_train_rules.py` 与
+`code/test_aligned_env.py` 都是对着比归档版 `code/train.py` 更新的代码写的——前者断言的
+`blue_hit_reward_multiplier`、`BLUE_DAMAGE_PER_HIT`、`CLOSE_CONTACT_BLUE_HP`、
+`surround_open_reward`、`set_vec_env_curriculum` 等符号，后者引用的
+`AlignedEscapePursuitVecEnv` 类，在归档的 `code/train.py` 中都不存在。
 在原始源码树里运行会得到**完全相同**的失败清单，因此这是归档的属性，而非本次整理引入的。
-归档代码保持逐字节不变；v2 / v3 是仍带绿色测试套件的两代。
+保留的代码逐字节未改；v2 / v3 是仍带绿色测试套件的两代。
+
+## 已移除的代码
+
+为让仓库只保留「核心可复现框架」，下列 **14 个脚本（共 5000 行）**已移除：
+
+| 文件 | 行数 | 移除原因 |
+| --- | ---: | --- |
+| `code/diagnose_stage35.py` | 199 | 诊断脚本 |
+| `code/record_v25_vs_fixed.py` | 243 | 一次性录制/对比脚本 |
+| `code/test.py` | 417 | 旧的 viewer 交互式试玩脚本，已被 `test_matchup.py` 取代 |
+| `code/train1.py` | 772 | 被 `code/train.py` 取代的早期训练脚本 |
+| `code/train2.py` | 979 | 被 `code/train.py` 取代的早期训练脚本 |
+| `code2/diagnose_escape_actions.py` | 247 | 诊断脚本 |
+| `code2/diagnose_matchup.py` | 296 | 诊断脚本 |
+| `code2/diagnose_open_direction.py` | 163 | 诊断脚本 |
+| `code2/eval_teacher.py` | 159 | 教师策略评测脚本（教师实现本身在 `code2/train.py` 内） |
+| `code2/evaluate_teacher.py` | 140 | 同上 |
+| `code2/merge_matchup_results.py` | 370 | 结果合并后处理工具，不在流水线中 |
+| `code2/test.py` | 206 | 旧的 viewer 交互式试玩脚本 |
+| `code2/visualize.py` | 492 | 交互式可视化脚本 |
+| `code3/diagnose_escape.py` | 317 | 诊断脚本 |
+
+移除前已确认：
+
+* **上游 `code4` 不依赖其中任何一个**（`code4` 只引用 `code/model`、`code2/train.py`、
+  `code3/train.py`、`code3/model`、`code/test_matchup.py`——全部保留）；
+* 被删文件在仓库内**零引用**（`train1`/`train2`/`visualize`/`merge_matchup_results` 无任何调用点）；
+* 流水线 `scripts/reproduce_pipeline.ps1` 用到的脚本**全部保留**。
+
+两点需要留意：
+
+* **18 份归档结果失去了生成脚本**，但结果本身作为证据保留：`code/graph/**/matchup_stage35.json`
+  （3 份，原由 `code/test.py` / `diagnose_stage35.py` 产出）、`code2/graph/*/teacher_eval.json`
+  （5 份，原由 `evaluate_teacher.py` / `eval_teacher.py` 产出）、`code3/graph/*/diagnose_*.json`
+  （10 份，原由 `code3/diagnose_escape.py` 产出）。它们无法再被重新生成。
+* **`code3/experiment_snapshots/` 完整保留**：这 7 个快照目录带 `SOURCE_SHA256.json` /
+  `MODEL_SHA256.json` 校验清单，清单按哈希引用其中的文件，删除其中任何一份都会让校验失效。
 
 ## 目录结构
 
@@ -180,7 +220,10 @@ muti-chase-legacy/
   仓库中的结果文件是基准参照。
 * `code/train.py` 没有命令行参数，训练预算等常量写死在源码里（`TOTAL_TIMESTEPS = 1e12`，
   实际靠人工停止），改配置需要直接改源码。
-* v1 的 `test_train_rules.py` 与归档的 `code/train.py` 不同步，套件无法全绿（见"验证状态"）。
+* v1 的 `test_train_rules.py` 与 `test_aligned_env.py` 都与归档的 `code/train.py` 不同步，
+  套件无法全绿（见"验证状态"）。
+* 诊断性 / 过时脚本已从三代目录中移除，但它们产出的 18 份归档结果作为证据保留，
+  已无法重新生成（见"已移除的代码"）。
 * 部分源码与日志为 UTF-8 中文，用 GBK 工具读取会显示乱码（文件本身没有损坏）。
 * `code2` 与 `code3` 的训练脚本都硬编码读取 `../code/model`，克隆后若单独缺这一层会直接报错。
 
@@ -203,9 +246,11 @@ It contains:
 * `results/` - an auto-generated index over **184** experiment result files,
 * `docs/`, `scripts/`, `setup_env.ps1`, `run.ps1` - the reproduction harness.
 
-The three generation folders are preserved **byte-for-byte** because the scripts
-resolve each other through `PROJECT_DIR`; renaming or re-nesting them breaks the
-pursuer-checkpoint lookups.
+The three generation folders keep only the core pipeline scripts, and those are
+preserved **byte-for-byte** because the scripts resolve each other through
+`PROJECT_DIR`; renaming or re-nesting them breaks the pursuer-checkpoint
+lookups. 14 diagnostic / superseded scripts (5000 lines) were removed; the
+upstream `code4` does not depend on any of them.
 
 Three environment details are load-bearing and are handled by the harness:
 
@@ -217,11 +262,10 @@ Three environment details are load-bearing and are handled by the harness:
    MuJoCo DLL fail to initialise on Windows (WinError 1114). `run.ps1`
    launches every script through `scripts/_run.py` to enforce this.
 
-Verified on Windows / Python 3.9.13: `verify_env.py` passes, all 60 source
-files byte-compile, `code2` (49 tests) and `code3` (5 tests) suites are green.
-The v1 suite fails, identically to the original archive, because
-`code/test_train_rules.py` was written against a newer `train.py` than the one
-archived.
+Verified on Windows / Python 3.9.13: `verify_env.py` passes, all retained
+sources byte-compile, `code2` (49 tests) and `code3` (5 tests) suites are
+green. Both v1 suites fail, identically to the original archive, because they
+were written against a newer `train.py` than the one archived.
 
 The end-to-end reproduction was exercised against a **fresh clone**: setup ->
 env check -> unit tests -> real training run -> v2-to-v3 lidar checkpoint

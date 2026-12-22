@@ -24,9 +24,13 @@ MuJoCo and trained with MAPPO on top of Stable-Baselines3 PPO.
 
 | Folder | Role | Environment | Key entry points |
 | --- | --- | --- | --- |
-| `code` | v1, trains the **pursuer** | stage-35 curriculum, `MultiChaseMasterEnv` | `train.py`, `test.py`, `test_matchup.py`, `diagnose_stage35.py`, `record_v25_vs_fixed.py` |
-| `code2` | v2, trains the **escaper** | `EscapeMasterEnv` + `EscapeCurriculum`, reads the pursuer from `code/model` | `train.py`, `test.py`, `test_train_rules.py`, `diagnose_matchup.py`, `evaluate_teacher.py`, `visualize.py` |
-| `code3` | v3, 64-ray **lidar** observation layout | escaper `train.py` + pursuer `pursuit_train.py`, both aligned | `train.py`, `pursuit_train.py`, `transfer_checkpoint.py`, `test_matchup.py`, `test_lidar_env.py`, `diagnose_escape.py` |
+| `code` | v1, trains the **pursuer** | stage-35 curriculum, `MultiChaseMasterEnv` | `train.py`, `test_matchup.py`, `escape_policies.py`, `test_train_rules.py`, `test_aligned_env.py` |
+| `code2` | v2, trains the **escaper** | `EscapeMasterEnv` + `EscapeCurriculum`, reads the pursuer from `code/model` | `train.py`, `test_train_rules.py` |
+| `code3` | v3, 64-ray **lidar** observation layout | escaper `train.py` + pursuer `pursuit_train.py`, both aligned | `train.py`, `pursuit_train.py`, `transfer_checkpoint.py`, `test_matchup.py`, `test_lidar_env.py`, `escape_policies.py` |
+
+> The generation folders contain only the core pipeline scripts. The diagnostic,
+> viewer and superseded scripts that used to live here were removed; see
+> "What was removed" in the README for the full list.
 
 ## What changed between generations
 
@@ -38,9 +42,10 @@ MuJoCo and trained with MAPPO on top of Stable-Baselines3 PPO.
   rule pursuers.
 * Reward shaping was reworked: dense escape rewards, open-direction guidance,
   pressure and post-hit bonuses, corner behaviour.
-* Rule-based teacher policies were introduced (`code2/evaluate_teacher.py`,
-  `evaluate_teacher.py`), together with DAgger-style distillation of the
-  teacher into the student policy.
+* Rule-based teacher policies were introduced, together with DAgger-style
+  distillation of the teacher into the student policy. The teacher itself is
+  part of `code2/train.py` (`--teacher-bc`, `--teacher-epochs`, ...); the
+  standalone teacher evaluation scripts were diagnostic and have been removed.
 
 ### `code2` -> `code3`
 
