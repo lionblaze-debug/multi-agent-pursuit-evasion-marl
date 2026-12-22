@@ -48,6 +48,15 @@ def main(argv):
     # Must happen before anything imports torch.
     import mujoco  # noqa: F401
 
+    # Bridge NumPy 2.x pickles (112 of the 150 archived model/*.pkl files)
+    # so they can be restored under the NumPy 1.26 overlay.
+    try:
+        from numpy_pickle_compat import install_numpy2_pickle_compat
+
+        install_numpy2_pickle_compat()
+    except ImportError:
+        pass
+
     runpy.run_path(script, run_name="__main__")
     return 0
 

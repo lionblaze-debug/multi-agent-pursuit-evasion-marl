@@ -53,6 +53,7 @@ python scripts\verify_env.py        # 环境自检
 | `code/test_aligned_env.py` | **FAIL** — 4 tests，4 errors（引用了归档 `train.py` 中不存在的 `AlignedEscapePursuitVecEnv`） |
 | `scripts/index_results.py` | **PASS** — 索引 184 份结果 |
 | 端到端复现（全新 clone → 训练 → 评测 → 索引） | **PASS** — 见下 |
+| 归档权重加载（112 个 NumPy 2.x `.pkl`） | **PASS** — 兼容别名已接入启动器 |
 
 **端到端复现已实测通过**：对一份全新的 `git clone`，依次执行 `setup_env.ps1` →
 `verify_env.py` → `run_tests.ps1` → 真实训练（code2 训出 `escape_repro_smoke_last.zip`）
@@ -118,7 +119,8 @@ muti-chase-legacy/
 │   ├── lineage.md            三代血缘与路径约定
 │   └── reproduction.md       逐步复现指南
 ├── scripts/
-│   ├── _run.py               MuJoCo 优先导入的脚本启动器
+│   ├── _run.py               MuJoCo 优先导入 + NumPy 2.x pickle 兼容的脚本启动器
+│   ├── numpy_pickle_compat.py NumPy 2.x 序列化权重在 1.26 下的别名桥接
 │   ├── check_overlay.py      NumPy 兼容层探针
 │   ├── verify_env.py         环境与路径契约自检
 │   ├── index_results.py      扫描 graph/ 生成结果索引
@@ -137,17 +139,21 @@ muti-chase-legacy/
 
 ## 环境要点
 
-原始环境是 conda 的 `DQNFlappyBird`（Python 3.9.13）。有三个**必须保留**的环境细节：
+原始环境是 conda 的 `DQNFlappyBird`（Python 3.9.13）。有四个**必须保留**的环境细节：
 
 1. **Python 3.9**。NumPy 兼容层是 `cp39` 构建，Python 3.10+ 无法导入。
 2. **NumPy 1.26 覆盖层**。基础环境装的是 NumPy 2.x，其二进制布局与同环境下的
-   TensorFlow 冲突；同时 `model/*.pkl` 里的 VecNormalize 统计量是用 NumPy 1.x 序列化的。
-   原项目因此用 `PYTHONPATH` 把 NumPy **1.26.4** 覆盖到基础环境之上。
+   TensorFlow 冲突。原项目因此用 `PYTHONPATH` 把 NumPy **1.26.4** 覆盖到基础环境之上。
    `setup_env.ps1` 会重建这一层，`run.ps1` 负责在每次运行时注入。
 3. **MuJoCo 必须在 PyTorch 之前导入**。反过来会让 MuJoCo 的 DLL 初始化失败
    （`OSError: [WinError 1114]`）。多数归档脚本本来就先导入 `mujoco`，
    但 `code/test_train_rules.py` 不是——它先导入了 `stable_baselines3`（进而导入 torch）。
    `run.ps1` 统一通过 `scripts/_run.py` 启动，先导入 `mujoco` 再执行目标脚本。
+4. **归档权重有 112/150 份是 NumPy 2.x 序列化的**。NumPy 2 把内部核心包从
+   `numpy.core` 改名成 `numpy._core`，这些 `.pkl` 在 1.26 下会直接报
+   `ModuleNotFoundError: No module named 'numpy._core.numeric'`。
+   `scripts/numpy_pickle_compat.py` 做了别名桥接，`scripts/_run.py` 在执行前自动安装，
+   因此**归档权重可以直接评测**，不必重新训练。
 
 ## 复现流程
 

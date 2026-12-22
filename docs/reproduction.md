@@ -110,6 +110,28 @@ imports `mujoco` first and then executes the target script with the same
 semantics as `python <script>`. Scripts started directly with plain `python`
 can hit the error above.
 
+## 4b. NumPy 2.x pickles need a compatibility alias
+
+**112 of the 150 archived `model/*.pkl` files were serialised while NumPy 2.x
+was active** (only 38 are NumPy 1.x). NumPy 2 renamed the private core package
+from `numpy.core` to `numpy._core`, so those pickles reference
+`numpy._core.numeric` and a NumPy 1.26 interpreter cannot restore them:
+
+```
+ModuleNotFoundError: No module named 'numpy._core.numeric'
+```
+
+Since the project must run on the 1.26 overlay, `scripts/numpy_pickle_compat.py`
+bridges the two layouts by aliasing `numpy._core.*` onto `numpy.core.*`.
+`scripts/_run.py` installs the alias before executing the target script, so
+every script started through `run.ps1` can restore the archived checkpoints.
+It is a no-op when NumPy 2.x is active.
+
+The same technique is used by the upstream successor project in
+`code4/numpy_pickle_compat.py`; it is reimplemented here so that the archived
+generations keep working without any change to their own code.
+
+
 ## 5. Restore the checkpoints (or retrain them)
 
 Model checkpoints are git-ignored. A fresh clone therefore has empty
@@ -209,6 +231,19 @@ the `code/model` folder restored from a local backup:
 | evaluate v2 | `run.ps1 code test_matchup.py --episodes 8 --test-mode escaper-vs-fixed-pursuer --seed 26210 --escape-model escape_repro_smoke_last --escape-vecnorm escape_vec_normalize_repro_smoke_last.pkl --output-dir graph\repro_smoke` | exit 0, JSON + CSV + PNG written | 53 s |
 | evaluate v3 | `run.ps1 code3 test_matchup.py --episodes 8 ... --escape-model escape_repro_smoke --escape-vecnorm escape_vec_normalize_repro_smoke.pkl --output-dir graph\repro_smoke` | exit 0, JSON + CSV + PNG written | 48 s |
 | re-index | `python scripts\index_results.py` | 185 result files indexed (184 archived + 1 new) | 2 s |
+
+The same chain was re-run against a fresh clone of the **pruned** repository
+(commit `f0959c1`, 14 diagnostic scripts removed). There the evaluation step
+used the **archived** checkpoints rather than a freshly trained one, which is
+what exposed the NumPy 2.x pickle problem described in section 4b:
+
+| Step | Result |
+| --- | --- |
+| clone + `setup_env.ps1` + `verify_env.py` | 0 failures, 3 warnings (the empty `model/` folders) |
+| `run_tests.ps1` | code2 49 PASS, code3 5 PASS, both v1 suites FAIL (pre-existing) |
+| evaluate the archived v2 model | exit 0 after the pickle alias was installed |
+| evaluate the archived v3 model | exit 0 |
+| re-index | **186 rows** = 184 archived + 2 newly produced |
 
 Notes on the measured run:
 
