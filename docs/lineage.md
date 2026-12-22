@@ -4,6 +4,10 @@ All three folders are successive rewrites of the same research codebase: a
 multi-agent pursuit game (red pursuers chase one blue escaper) simulated in
 MuJoCo and trained with MAPPO on top of Stable-Baselines3 PPO.
 
+The mechanics behind each generation - observation layouts, the opponent-pool
+quota algorithm, both curricula and the reward inventory - are documented in
+[`design.md`](design.md).
+
 ## Dependency graph
 
 ```

@@ -7,6 +7,11 @@ stay fixed for the committed result files to be reproducible.
 Every command in this guide has been executed against a fresh clone; the
 measured output is recorded in section 9.
 
+For the *mechanics* behind the scripts (observation layouts, opponent-pool
+quota algorithm, both curricula, the full reward inventory) see
+[`design.md`](design.md); for the generation-to-generation dependency graph see
+[`lineage.md`](lineage.md).
+
 ## 0. Prerequisites
 
 * Windows x64 (the original checkpoints were produced on Windows).
