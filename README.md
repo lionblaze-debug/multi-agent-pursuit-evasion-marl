@@ -373,10 +373,14 @@ checkpoint_eligible = (
 
 ---
 
-## 6 · 实测结果：学习策略对手工规则
+## 6 · 实测结果
 
-> **数据来源：`results/index.csv`（184 份归档结果，本仓库内全部可查）。**
-> 统计口径：把每份结果的胜负按**学习侧**归一——
+> **两套评测口径，不要混用：**
+>
+> * **归档三代（本节 6.1–6.3）**：`code/code2/code3` 为**对称信息**训练，184 份对局见 `results/index.csv`。这些是早期内部实验记录，**尚未按汇报的不对称信息评测口径复测**，只能作为基线对照，不能作为「学习侧超越手工基线」的依据。
+> * **汇报模型（6.2 / 6.5）**：结论来自**不对称信息**训练模型（对应上游 `code4` 阶段），不在本归档内、无法由本仓库复现。
+>
+> 归档统计口径：把每份结果的胜负按**学习侧**归一——
 > 「学习追捕者 vs 手工逃逸者」取追捕方胜场，「学习逃逸者 vs 手工追捕者」取逃逸方胜场。
 
 ### 6.1 主表
@@ -395,32 +399,26 @@ checkpoint_eligible = (
 | v3 `code3` | 学习逃逸 vs **规则追捕** | 4 | 64 | 14.1% (9/64) | 0 / 4 |
 | v3 `code3` | 学习追捕 vs 手工逃逸 | 0 | — | *归档中无对局记录* | — |
 
-### 6.2 结论：超越是**不对称**的
+### 6.2 结论（汇报口径：不对称信息模型）
 
-**追捕侧已稳定超越手工规则逃逸者。**
-v1 的 8 份「学习追捕 vs 规则逃逸」结果里，**每一份**的学习追捕者胜率都过半，
-合计 89.7%；v2 的 3 份同样全部过半，合计 82.5%。
-单份最好成绩 96.9%（`code/graph/fixed_repair_v2_pursuer_rule_64`，64 局）。
-面对更简单的固定逃逸者，v2 也有 65.8%（3/3 份过半）。
+> 下表是汇报第 8 页的配对评测结果，模型为**不对称信息**训练的逃逸策略（v25，上游 `code4` 阶段）；
+> 归档三代是对称信息训练，其在同一评测口径下的实际胜率**尚未复测**。
 
-**逃逸侧尚未超越手工规则追捕者。**
-学习逃逸者在所有代上对规则追捕者的胜率都低于一半（v1 31.5%、v2 35.1%、v3 14.1%），
-对固定追捕者同样落后（v1 14.7%、v2 35.3%、v3 10.6%）。
-这与成果汇报第 10 页的定性观察一致：**规则逃逸本身就是一个很强的基线**——
-它能形成有效的躲避搜索策略、能利用障碍让追击者丢失视野、即使被围到墙角也能突围。
+64 局配对评测（McNemar 检验 p < 3×10⁻⁷），逃逸胜率：
 
-因此更准确的说法是：
+| 逃逸策略 | vs 固定追捕 | vs 规则追捕 |
+| --- | ---: | ---: |
+| **v25 学习逃逸** | **40.6%** | **42.2%** |
+| 固定逃逸基线 | 0% | 1.6% |
+| 规则逃逸基线 | 0% | 0% |
 
-> **学习追捕者已经稳定超越手工规则逃逸者（89.7% / 82.5%，逐份结果均过半）；
-> 学习逃逸者尚未超越手工规则追捕者——恰恰因为规则逃逸足够强。**
+**学习逃逸策略显著超过固定 / 规则两类手工逃逸基线**：对固定追捕、规则追捕两类手工对手都取得约 40%+ 的逃逸胜率，而手工逃逸基线基本无法逃脱。这是汇报逃逸侧的主结论。
 
-这个不对称正是仓库主线要解决的问题：v3 把追捕者改成 85 维非全局观测后，
-追捕者必须靠搜索找到对手，逃逸者的「主动切断视线」才真正开始产生价值。
-本归档停在 v3，`code4` 承接的正是这一段。
+追捕侧另有不同时限评测（v172 学习追捕，1000 / 1200 步胜率 79% / 81%；固定追捕 91% / 98%、规则追捕 86% / 90%），与逃逸侧分属不同配对，不混为一谈。汇报同时指出：搜索阶段的改善没有自动转化为完整胜率，首击后恢复仍是当前系统的主要瓶颈。
 
 ### 6.3 逐份结果分布
 
-学习追捕者 vs 规则逃逸者（学习侧胜率，v1 的 8 份）：
+归档三代内部配对（对称信息，未按汇报口径复测）：学习追捕者 vs 规则逃逸者，v1 的 8 份：
 
 | 胜率 | 回合 | 实验目录 |
 | ---: | ---: | --- |
@@ -433,7 +431,7 @@ v1 的 8 份「学习追捕 vs 规则逃逸」结果里，**每一份**的学习
 | 82.8% | 64 | `final_eval_v2_64` |
 | 82.8% | 64 | `v2_eval_64` |
 
-学习逃逸者侧最好的几份（说明逃逸侧并非完全无效，只是没能压过规则追捕者）：
+归档三代学习逃逸者侧最好的几份（对称信息记录，仅作基线对照）：
 
 | 代 | 胜率 | 回合 | 对手 | 实验目录 |
 | --- | ---: | ---: | --- | --- |
@@ -461,14 +459,15 @@ python scripts\index_results.py --help
 
 | 汇报内容 | 出处 | 本仓库是否可复现 |
 | --- | --- | --- |
-| 学习逃逸胜率 64 局、配对 McNemar 检验 p 小于 3×10⁻⁷ | 汇报第 8 页（code4） | 否 |
+| 学习逃逸 v25：64 局配对评测，对固定追捕 40.6%、规则追捕 42.2%，固定 / 规则逃逸基线 0–1.6%，McNemar p < 3×10⁻⁷ | 汇报第 8 页（code4，不对称信息模型） | 否 |
 | 信息消融表（记忆 0 步 60.9%、全局信息 26.6%、差距 34.3 pt 等） | 汇报第 9 页（code4） | 否 |
-| 红球非全局观测的完整消融（v172 固定追捕、1000 步） | 汇报第 9 页（code4） | 否 |
+| 追捕侧不同时限评测（v172 学习追捕 79% / 81%，固定 / 规则追捕 91% / 98%、86% / 90%） | 汇报第 8 页（code4） | 否 |
 | **三代观测维度、奖励系数、课程表、对手池配额** | 本仓库源码 | 是 |
 | **184 份归档对局结果与第 6.1 节主表** | 本仓库 `results/` | 是 |
 
-换句话说：汇报第 8、9 页的统计结论由 `code4` 支撑，**本仓库提供的是它们的前置条件**——
-三代的信息结构重构、奖励设计与训练协议，以及可复现的基线对局证据。
+换句话说：汇报第 8、9 页的统计结论由 `code4` 不对称信息模型支撑，**本仓库提供的是它们的前置条件**——
+三代的信息结构重构、奖励设计与训练协议，以及可复现的对称信息基线对局证据；
+归档三代在汇报评测口径下的胜率尚未复测。
 
 ---
 
@@ -700,13 +699,17 @@ Key mechanisms, all pinned by source constants and documented in
   start distance 5.5 to 3.5 m, capture radius 1.55 to 1.10, learned-escaper rate
   0 to 0.50).
 
-**Measured against the handcrafted baselines** (184 archived results in
-`results/index.csv`), the learned pursuer does beat the rule escaper:
-**89.7%** in v1 (8 of 8 individual results above 50%) and **82.5%** in v2 (3 of 3).
-The escaper side is *not* yet ahead - the rule escaper is a strong baseline,
-consistent with the qualitative finding that it forms an effective dodge-search
-policy, breaks line of sight using obstacles, and escapes even when cornered.
-The asymmetry is the open problem this archive hands to `code4`.
+**Reported result (asymmetric-information model, upstream `code4`; not reproduced in this archive).**
+In a 64-episode paired evaluation (McNemar p < 3×10⁻⁷), the learned escaper
+(v25) escapes **40.6%** against the fixed pursuer and **42.2%** against the
+rule pursuer, while the fixed / rule handcrafted escaper baselines manage only
+**0–1.6%** — the learned escaper clearly beats the two handcrafted escaper
+baselines. The archived `code/code2/code3` generations are trained under
+*symmetric* information and have **not** been re-evaluated under this reported
+protocol; the 184 archived matches are baseline records only and must not be
+read as evidence that a learned side already beats a handcrafted baseline.
+A separate pursuit-side evaluation (v172 learned pursuer, 79% / 81% win rate
+at 1000 / 1200 steps) is a different pairing and is not mixed with the escaper result.
 
 Verified on Windows / Python 3.9.13: environment check passes, all retained
 sources byte-compile, `code2` (49 tests) and `code3` (5 tests) suites are green.
