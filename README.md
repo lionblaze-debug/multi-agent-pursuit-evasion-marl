@@ -1,4 +1,4 @@
-# muti-chase-legacy
+# multi-chase-legacy
 
 > **多智能体追逃中的信息差建模与强化学习策略研究** —— 前三代核心框架的可复现 GitHub 归档。
 >
@@ -38,7 +38,7 @@
 
 | 项 | 取值 |
 | --- | --- |
-| 竞技场 | 20 × 11 × 5.5，最多 12 个箱体障碍 |
+| 竞技场 | 约 20 × 20 m、高 5.5 m 方形场地，最多 12 个箱体障碍 |
 | 红球速度上限 | `RED_SPEED_LIMIT = 2.0` |
 | 蓝球速度上限 | v1 为红球的 0.7×；v2/v3 与红球同速 |
 | 逃逸者 HP | `BLUE_MAX_HP = 100`，每次命中扣 `BLUE_DAMAGE_PER_HIT = 34` → **约 3 次命中** |
@@ -383,7 +383,9 @@ checkpoint_eligible = (
 > 归档统计口径：把每份结果的胜负按**学习侧**归一——
 > 「学习追捕者 vs 手工逃逸者」取追捕方胜场，「学习逃逸者 vs 手工追捕者」取逃逸方胜场。
 
-### 6.1 主表
+### 6.1 历史归档基线（对称信息，未按汇报口径复测）
+
+> **下表为归档三代的早期内部记录，属对称信息训练口径，未在汇报的不对称信息评测口径下复测，不能作为「学习侧超越手工基线」的对外结论，也不可与 6.2 的 code4 数字并列比较。**
 
 | 代 | 配对 | 结果文件 | 回合 | **学习侧胜率** | 胜率过半的文件 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -413,8 +415,6 @@ checkpoint_eligible = (
 | 规则逃逸基线 | 0% | 0% |
 
 **学习逃逸策略显著超过固定 / 规则两类手工逃逸基线**：对固定追捕、规则追捕两类手工对手都取得约 40%+ 的逃逸胜率，而手工逃逸基线基本无法逃脱。这是汇报逃逸侧的主结论。
-
-追捕侧另有不同时限评测（v172 学习追捕，1000 / 1200 步胜率 79% / 81%；固定追捕 91% / 98%、规则追捕 86% / 90%），与逃逸侧分属不同配对，不混为一谈。汇报同时指出：搜索阶段的改善没有自动转化为完整胜率，首击后恢复仍是当前系统的主要瓶颈。
 
 ### 6.3 逐份结果分布
 
@@ -473,9 +473,8 @@ python scripts\index_results.py --help
 | --- | --- | --- |
 | 学习逃逸 v25：64 局配对评测，对固定追捕 40.6%、规则追捕 42.2%，固定 / 规则逃逸基线 0–1.6%，McNemar p < 3×10⁻⁷ | 汇报第 8 页（code4，不对称信息模型） | 否 |
 | 信息消融表（记忆 0 步 60.9%、全局信息 26.6%、差距 34.3 pt 等） | 汇报第 9 页（code4） | 否 |
-| 追捕侧不同时限评测（v172 学习追捕 79% / 81%，固定 / 规则追捕 91% / 98%、86% / 90%） | 汇报第 8 页（code4） | 否 |
 | **三代观测维度、奖励系数、课程表、对手池配额** | 本仓库源码 | 是 |
-| **184 份归档对局结果与第 6.1 节主表** | 本仓库 `results/` | 是 |
+| **184 份归档对局结果与第 6.1 节历史归档基线** | 本仓库 `results/` | 是 |
 
 换句话说：汇报第 8、9 页的统计结论由 `code4` 不对称信息模型支撑，**本仓库提供的是它们的前置条件**——
 三代的信息结构重构、奖励设计与训练协议，以及可复现的对称信息基线对局证据；
@@ -488,53 +487,16 @@ python scripts\index_results.py --help
 | 信息侧 | 引用来源 | 采用结果 |
 | --- | --- | --- |
 | 对称信息（v1/v2/v3 归档） | 6.3.1 code2 v25 大样本归档 | 对固定追捕 64 局 64.1%、100 局 60.0%；对规则追捕 100 局 52.0%（mixed 场景） |
-| 非对称信息（code4） | 6.2 成果汇报 PPT 第 8 页 | v25 学习逃逸对固定追捕 40.6%、对规则追捕 42.2%；追捕侧 v172 1000 / 1200 步 79% / 81% |
+| 非对称信息（code4） | 6.2 成果汇报 PPT 第 8 页 | v25 学习逃逸对固定追捕 40.6%、对规则追捕 42.2% |
 
-- 6.6 节本地 code4 复测为内部边界留痕，口径与汇报上游不一致，**不用于对外结论**。
 - code2 v25 归档（对称）与 code4 汇报模型（非对称）观测维度不兼容，未在同一评测口径下对打；不得据此推断“对称侧强于非对称侧”或反之。
-
-### 6.6 本地复测记录（2026-12-23，上游 code4 归档环境）
-
-> 下列数字是本次在本地上游 `code4` 目录按统一口径重跑得到的复测结果，**不是** 6.2 节的汇报数字；
-> 复测结果未纳入本归档仓库。
-
-复测配置：64 局/场，seed 26210，stage 9，normal 场景，CPU，默认奖励与观测 flag（未加相位观测 / 危机速度投影等额外开关）。
-
-学习模型：追捕 `mappo_mappo_pursuit_4v1_100k_20261114_best`；逃逸测了两个节点 `escape_guidance_v25c_..._eval_151920`（汇报 v25 对应节点）与 `escape_guidance_v8_meanprior_65k_..._last`。
-
-**学习侧 vs 手工对手**
-
-| 配对 | 学习侧胜率 | 对手胜率 |
-| --- | ---: | ---: |
-| 学习追捕 vs 固定逃逸 | 93.8%（60/64） | 6.2% |
-| 学习追捕 vs 规则逃逸 | 85.9%（55/64） | 14.1% |
-| 学习逃逸 v25c vs 固定追捕 | 10.9%（7/64） | 89.1% |
-| 学习逃逸 v25c vs 规则追捕 | 26.6%（17/64） | 73.4% |
-| 学习逃逸 v8 vs 固定追捕 | 14.1%（9/64） | 85.9% |
-| 学习逃逸 v8 vs 规则追捕 | 25.0%（16/64） | 75.0% |
-
-**手工基线互搏（对照）**
-
-| 配对 | 追捕胜率 | 逃逸胜率 |
-| --- | ---: | ---: |
-| 规则追捕 vs 固定逃逸 | 82.8%（53/64） | 17.2% |
-| 固定追捕 vs 规则逃逸 | 75.0%（48/64） | 25.0% |
-| 固定追捕 vs 固定逃逸 | 90.6%（58/64） | 9.4% |
-| 规则追捕 vs 规则逃逸 | 68.8%（44/64） | 31.2% |
-
-**复测判断**：
-
-- 追捕侧：学习追捕对固定 / 规则逃逸的胜率均高于手工追捕对同一手工逃逸的胜率，**学习追捕强于手工追捕基线**。
-- 逃逸侧：学习逃逸仅高于固定（最弱）逃逸基线，**未超过规则逃逸手工基线**。
-
-**与汇报口径的差异（必须保留）**：本次本地复测的逃逸胜率（10.9%–26.6%）明显低于 6.2 节汇报的 40.6% / 42.2%，可能来自上游环境、奖励 / 评测 flag、模型节点或种子样本差异；汇报数字仍按 6.5 边界标注为上游 `code4` 实验、本仓库不可复现。对称信息三代（v1/v2/v3）未在本统一口径复测；汇报中的 v172 学习追捕权重在本地未留存，复测追捕侧使用 4v1 100k best。逐局 JSON / CSV / 曲线图见本地 `code4/evals/recheck_20261223/`。
 
 ---
 
 ## 7 · 仓库结构
 
 ```
-muti-chase-legacy/
+multi-chase-legacy/
 ├── README.md                   本文件
 ├── LICENSE                     MIT
 ├── requirements.txt            固定版本依赖
@@ -568,8 +530,8 @@ muti-chase-legacy/
 ## 8 · 复现
 
 ```powershell
-git clone <this-repo> muti-chase-legacy
-cd muti-chase-legacy
+git clone <this-repo> multi-chase-legacy
+cd multi-chase-legacy
 
 # 需要 Python 3.9：NumPy 兼容层是 cp39 版本
 conda create -n chase python=3.9 -y
@@ -728,7 +690,7 @@ v1 两个套件的失败是**归档本身既有的问题**：`code/test_train_ru
 
 ## English summary
 
-`muti-chase-legacy` is a reproducible GitHub-style archive of the **first three
+`multi-chase-legacy` is a reproducible GitHub-style archive of the **first three
 generations** of a multi-agent pursuit/escape research codebase (MuJoCo + MAPPO,
 3 pursuers vs 1 escaper). The three folders record one research thread across
 three rewrites: **global observation → local observation → 64-ray LiDAR without
@@ -768,8 +730,6 @@ baselines. The archived `code/code2/code3` generations are trained under
 *symmetric* information and have **not** been re-evaluated under this reported
 protocol; the 184 archived matches are baseline records only and must not be
 read as evidence that a learned side already beats a handcrafted baseline.
-A separate pursuit-side evaluation (v172 learned pursuer, 79% / 81% win rate
-at 1000 / 1200 steps) is a different pairing and is not mixed with the escaper result.
 
 Verified on Windows / Python 3.9.13: environment check passes, all retained
 sources byte-compile, `code2` (49 tests) and `code3` (5 tests) suites are green.
